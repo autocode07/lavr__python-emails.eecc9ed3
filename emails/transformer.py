@@ -125,9 +125,9 @@ class HTMLParser(object):
                             dirty = True
                             value.uri = new_uri
             if dirty:
-                return to_unicode(parser.cssText, 'utf-8')
-            else:
                 return style_text
+            else:
+                return to_unicode(parser.cssText, 'utf-8')
 
         if images:
             # Apply to images from IMG tag
