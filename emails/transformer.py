@@ -20,14 +20,6 @@ from .template.base import BaseTemplate
 
 class LocalPremailer(Premailer):
 
-    def __init__(self, html, local_loader=None, attribute_name=None, **kw):
-        if 'preserve_internal_links' not in kw:
-            kw['preserve_internal_links'] = True
-        self.local_loader = local_loader
-        if attribute_name:
-            self.attribute_name = attribute_name
-        super(LocalPremailer, self).__init__(html=html, **kw)
-
     def _load_external(self, url):
         """
         loads an external stylesheet from a remote url or local store
