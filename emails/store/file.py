@@ -33,16 +33,8 @@ class BaseFile(object):
         if no filename set, filename extracted from uri.
         if no uri, but filename set, then uri==filename
         """
-        self.uri = kwargs.get('uri', None)
-        self.absolute_url = kwargs.get('absolute_url', None) or self.uri
-        self.filename = kwargs.get('filename', None)
-        self.data = kwargs.get('data', None)
-        self._mime_type = kwargs.get('mime_type')
-        self._headers = kwargs.get('headers', {})
-        self._content_id = kwargs.get('content_id')
-        self._content_disposition = kwargs.get('content_disposition', 'attachment')
-        self.subtype = kwargs.get('subtype')
-        self.local_loader = kwargs.get('local_loader')
+        """TODO: Implement this function"""
+        pass
 
     def as_dict(self, fields=None):
         fields = fields or ('uri', 'absolute_url', 'filename', 'data',
@@ -180,6 +172,27 @@ class LazyHTTPFile(BaseFile):
                 self._data = r.content
                 self._headers = r.headers
                 self._mime_type = fix_content_type(r.headers.get('content-type'), t='unknown')
+                self._fetched = True
+
+    def get_data(self):
+        self.fetch()
+        return self._data or ''
+
+    def set_data(self, v):
+        self._data = v
+
+    data = property(get_data, set_data)
+
+    @property
+    def mime_type(self):
+        self.fetch()
+        return super(LazyHTTPFile, self).mime_type
+
+    @property
+    def headers(self):
+        self.fetch()
+        return self._headers
+     self._mime_type = fix_content_type(r.headers.get('content-type'), t='unknown')
                 self._fetched = True
 
     def get_data(self):

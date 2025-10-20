@@ -181,7 +181,7 @@ class HTMLParser(object):
         self._html = self.to_string(**kwargs)
 
 
-class BaseTransformer(HTMLParser):
+class BaseTransformer():
 
     UNSAFE_TAGS = ['script', 'object', 'iframe', 'frame', 'base', 'meta', 'link', 'style']
 
